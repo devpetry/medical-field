@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Confere se o MedicalField está pronto para o roteiro: portal, Swagger, autenticação,
 # perfis, rotas dos três serviços e o PDF. Pode rodar de qualquer máquina.
-# Uso: ./deploy/verificar.sh [endereço]      (padrão: http://177.44.248.75)
+# Uso: MF_SENHA=<senha de teste> ./deploy/verificar.sh [endereço]      (padrão: http://177.44.248.75)
 set -uo pipefail
 BASE="${1:-http://177.44.248.75}"
 API="$BASE/api"
-SENHA="MedField@2026"
+SENHA="${MF_SENHA:?defina MF_SENHA com a senha das contas de teste}"
 falhas=0
 
 checar() { # descrição, esperado, obtido

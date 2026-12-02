@@ -14,17 +14,17 @@ Tudo o que você faz no dia, em ordem: do que levar até desligar. A apresentaç
 | Portal (administrador) | `CRM-RS 99999` |
 | Cliente (socorrista) | `CRM-RS 12345` · Ana Souza |
 | Outros socorristas | `COREN-RS 5521` · `SOC-0042` |
-| Senha das contas de teste | `MedField@2026` |
+| Senha das contas de teste | no arquivo local `apresentacao/CREDENCIAIS.local.md` (não vai para o GitHub): anote antes |
 | E-mails | Mailtrap → inbox **MedicalField** (com a sua conta do Mailtrap) |
 
 ---
 
 ## 1. Antes do dia
 
-1. **Tudo vem do GitHub:** os executáveis estão na Release (link acima) e o restante (roteiro, diagramas, vídeo) em https://github.com/devpetry/medical-field. Não é preciso levar nada além de anotações.
+1. **Tudo vem do GitHub:** os executáveis estão na Release (link acima) e o restante (roteiro e diagramas) em https://github.com/devpetry/medical-field. Não é preciso levar nada além de anotações.
 2. **Anote** a senha da VM e o login do Mailtrap. No PC do professor não há a sua chave SSH, então a VM vai pedir a senha.
 3. **Na véspera**, de casa, confira e zere a VM (passos 3 e 4 abaixo). Assim, no dia, só se confirma.
-4. **Plano B:** o vídeo (`video/MedicalField_video_explicativo.mp4`) e os diagramas (`apresentacao/diagramas/`) abrem direto no GitHub, pelo navegador.
+4. **Plano B:** os diagramas (`apresentacao/diagramas/`) abrem direto no GitHub, pelo navegador.
 
 ---
 
@@ -55,6 +55,12 @@ Para sair da VM a qualquer momento: `exit`.
 ## 4. Conferir que está tudo no ar
 
 Ainda dentro da VM:
+
+```bash
+read -rsp 'Senha de teste: ' MF_SENHA && export MF_SENHA && echo
+```
+
+Digite a senha das contas de teste (nada aparece enquanto digita) e Enter. Depois:
 
 ```bash
 cd ~/medical-field && ./deploy/verificar.sh http://127.0.0.1
@@ -131,7 +137,7 @@ Os passos 12 a 15 são o coração da demonstração: vá devagar e narre.
 ### Portal
 
 **Passo 1 · Autenticar no portal**
-- Fazer: na aba do portal, escolha **CRM**, registro `CRM-RS 99999`, senha `MedField@2026` → **Entrar**.
+- Fazer: na aba do portal, escolha **CRM**, registro `CRM-RS 99999`, a senha de teste → **Entrar**.
 - Falar: "O login gera um JWT que os três serviços validam sozinhos, sem consultar o auth. O portal só aceita administradores."
 
 **Passo 2 · Listar cadastros**
@@ -148,7 +154,7 @@ Os passos 12 a 15 são o coração da demonstração: vá devagar e narre.
 ### Cliente
 
 **Passo 5 · Autenticar no cliente**
-- Fazer: confira a chave **Simular Conectividade** em **Online** (canto superior direito). Escolha **CRM**, registro `CRM-RS 12345`, senha `MedField@2026` → **Entrar**.
+- Fazer: confira a chave **Simular Conectividade** em **Online** (canto superior direito). Escolha **CRM**, registro `CRM-RS 12345`, a senha de teste → **Entrar**.
 - Falar: "Este PC faz o papel da ambulância. O cliente tem banco SQLite próprio e guarda um hash da senha para permitir login sem internet."
 
 **Passo 6 · Sincronizar (receber dados)**
@@ -278,7 +284,7 @@ SELECT chave, entidade, resultado FROM clinical.idempotencia ORDER BY processado
 | Item em ERRO no cliente | Leia a mensagem em **Pendências**; geralmente é regra clínica (dose ou alergia) — vale mostrar como recurso |
 | E-mail não chega | Confira se está na inbox **MedicalField** do Mailtrap; o portal mostra ENVIADO ou o erro em **E-mails enviados** |
 | Cliente não abre | Use sempre o `abrir-medicalfield.sh`, não o AppImage direto |
-| Rede da sala cai | Sem rede não há GitHub nem VM: use os dados móveis do celular como roteador para abrir o vídeo e os diagramas |
+| Rede da sala cai | Sem rede não há GitHub nem VM: use os dados móveis do celular como roteador para abrir os diagramas |
 
 Se um passo falhar, diga o que deveria acontecer e por quê: entender o comportamento vale tanto quanto ver funcionando.
 

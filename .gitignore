@@ -16,6 +16,6 @@ client-vm.sqlite*
 
 # Ferramentas locais
 .idea/
-.claude/
 *.tsbuildinfo
 client/release/
+video/

@@ -14,7 +14,7 @@ info:
     | demais rotas | clinical-service | Java 21 + Spring Boot |
 
     **Como testar aqui:** rode `POST /auth/login`, copie o `accessToken` da resposta, clique em
-    **Authorize** e cole o token. Usuários de teste (senha `MedField@2026`): `CRM-RS 12345`,
+    **Authorize** e cole o token. Usuários de teste (a senha é entregue à parte): `CRM-RS 12345`,
     `COREN-RS 5521`, `SOC-0042` (socorristas) e `CRM-RS 99999` (administrador).
 
     Todas as rotas, exceto o login, exigem `Authorization: Bearer <token>` e respondem **401**
@@ -52,7 +52,7 @@ paths:
         content:
           application/json:
             schema: { $ref: '#/components/schemas/LoginRequest' }
-            example: { registro: CRM-RS 12345, tipoRegistro: CRM, senha: MedField@2026 }
+            example: { registro: CRM-RS 12345, tipoRegistro: CRM, senha: "<senha de teste>" }
       responses:
         '200':
           description: Autenticado

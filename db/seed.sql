@@ -3,15 +3,15 @@
 -- (as migrações criam as tabelas):
 --   psql -U postgres -d medicalfield -f db/seed.sql
 --
--- Senha de teste de todos os profissionais: MedField@2026
+-- A senha de teste não fica no repositório: é entregue à parte (hash bcrypt abaixo).
 
 BEGIN;
 
 INSERT INTO auth.profissional (nome, registro, tipo_registro, senha_hash, perfil) VALUES
-  ('Ana Souza',   'CRM-RS 12345',  'CRM',        '$2a$10$6n4XTHZWyuhv9TkQGDY4P.3jseKXfT1E.CjsIwJyXAD4xlHXmLWAa', 'SOCORRISTA'),
-  ('Bruno Alves', 'COREN-RS 5521', 'COREN',      '$2a$10$6n4XTHZWyuhv9TkQGDY4P.3jseKXfT1E.CjsIwJyXAD4xlHXmLWAa', 'SOCORRISTA'),
-  ('Carla Dias',  'SOC-0042',      'SOCORRISTA', '$2a$10$6n4XTHZWyuhv9TkQGDY4P.3jseKXfT1E.CjsIwJyXAD4xlHXmLWAa', 'SOCORRISTA'),
-  ('Administrador', 'CRM-RS 99999', 'CRM',       '$2a$10$6n4XTHZWyuhv9TkQGDY4P.3jseKXfT1E.CjsIwJyXAD4xlHXmLWAa', 'ADMIN')
+  ('Ana Souza',   'CRM-RS 12345',  'CRM',        '$2a$10$YJpQumjsqE8J5BwjWteYke4IsiRbzR412PaNP5D2DnUiMtYY8Ie/e', 'SOCORRISTA'),
+  ('Bruno Alves', 'COREN-RS 5521', 'COREN',      '$2a$10$YJpQumjsqE8J5BwjWteYke4IsiRbzR412PaNP5D2DnUiMtYY8Ie/e', 'SOCORRISTA'),
+  ('Carla Dias',  'SOC-0042',      'SOCORRISTA', '$2a$10$YJpQumjsqE8J5BwjWteYke4IsiRbzR412PaNP5D2DnUiMtYY8Ie/e', 'SOCORRISTA'),
+  ('Administrador', 'CRM-RS 99999', 'CRM',       '$2a$10$YJpQumjsqE8J5BwjWteYke4IsiRbzR412PaNP5D2DnUiMtYY8Ie/e', 'ADMIN')
 ON CONFLICT (registro) DO NOTHING;
 
 INSERT INTO clinical.medicamento (nome, principio_ativo, apresentacao, dose_maxima, unidade, via_padrao, alertas) VALUES
